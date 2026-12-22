@@ -11,7 +11,7 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 - **Full MindMap Mode**: 5 layout directions (`LR` / `RL` / `BI` / `TB` / `BT`), subtree collapse badges (`−` / `+N`), automatic branch colors, multi-level Markdown heading splitting, outline export, and full keyboard navigation.
 - **Canvas Power Kit (Rust/WASM)**: Full-board fuzzy search (`Ctrl+F`), single-card folding, adaptive resize-to-fit & collision push-apart, 8-side wikilink auto-linking & quick connect (`Ctrl+Shift+K`), and connected-edge focus highlight.
 - **Nested Sub-Canvases**: Zoom up to 5 levels deep into `.canvas` sub-boards, and drag cards directly out of sub-canvas previews (`Alt+Drag` to move, `Alt+Shift+Drag` to copy; long-press on touch).
-- **Rich Host-Native Integration**: Uses Morz's built-in `ctx.render.math()`, `ctx.render.diagram()`, `ctx.render.pdf()`, and on-demand inline Markdown editor — zero external network requests.
+- **Rich Host-Native Integration**: Uses Morz's built-in `ctx.render.math()`, `ctx.render.diagram()`, `ctx.render.pdf()`, on-demand inline Markdown editor, and unified v1.30 drag-and-drop (`ctx.ui.dropTarget` + `ctx.ui.startDrag` to drag cards straight into the editor, file tree, or another canvas) — zero external network requests.
 - **Autosave, Version History & Mobile Touch**: Idle autosave, per-canvas version history snapshots, and multi-touch gestures (pinch zoom with pan handoff, two-finger tap undo, three-finger tap redo, two-stage long-press).
 
 ## Permissions / 权限说明
