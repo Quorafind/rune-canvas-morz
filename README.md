@@ -7,6 +7,10 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 
 ## Features / 核心功能
 
+- **8 Built-in Color Themes & Per-Board Persistence**: Choose from 8 dual-mode (light/dark) palettes globally or per canvas (`runeTheme`) without altering JSON Canvas `1`–`6` color values.
+- **Layers Panel, Visibility & Persistent Group Folding**: Left-side Layers panel (`Alt+L`) with nested group & ink tree, search/filter pills, persistent hide (`runeHidden` / `hidden`), and persistent group folding (`runeGroupFolded`) with wavy dashed cross-group proxy connectors.
+- **Borderless Ink Grouping & Flexible Connectors**: Logical freehand stroke grouping (`groupId`), double-click inline edge label editing, 4 connector shapes (`curve` / `straight` / `elbow` / `wavy`) and 3 dash styles (`solid` / `dashed` / `dotted`) persisted in `runeStyle`.
+- **Precision Interactions & Customizable Enter Key**: Center-axis snapping guides, hover connection ports, `Ctrl/Cmd` multi-select/toggle, `Shift+Drag` edge detaching, `Ctrl+Drag` proximity auto-linking, and 3-mode `Enter` key customization in the inline Markdown editor.
 - **JSON Canvas & Excalidraw Interchange**: Native `.canvas`, `.excalidraw`, and `.excalidraw.md` (`json` & LZ-String `compressed-json`) editing with round-trip preservation.
 - **Full MindMap Mode**: 5 layout directions (`LR` / `RL` / `BI` / `TB` / `BT`), subtree collapse badges (`−` / `+N`), automatic branch colors, multi-level Markdown heading splitting, outline export, and full keyboard navigation.
 - **Canvas Power Kit (Rust/WASM)**: Full-board fuzzy search (`Ctrl+F`), single-card folding, adaptive resize-to-fit & collision push-apart, 8-side wikilink auto-linking & quick connect (`Ctrl+Shift+K`), and connected-edge focus highlight.
