@@ -15,7 +15,7 @@
 
 ---
 
-## 核心功能（v0.8.0）
+## 核心功能（v0.8.1）
 
 - **5 款可切换背景纹理与柔和化网格**：提供 **柔和点阵 (`dots`)、方格细线 (`lines`)、双级工程方格 (`blueprint`)、十字准星 (`cross`)、横线信纸 (`ruled`)** 5 款严格对齐网格原点的背景纹理，支持在画布右上角快捷设置与 Morz 全局设置中实时切换，并同步导出至区域 PNG 截图。
 - **8 套内置配色主题与画布专属持久化**：内置默认跟随、羊皮暖纸、柔雾莫兰迪、北欧霜雪、工程蓝图、抹茶森语、樱花绯雪、极简墨白共 8 套亮暗双态和谐主题，支持全局与单画布持久化（`runeTheme`），不改写 JSON Canvas 源文件 1–6 号预设色值。
@@ -25,7 +25,7 @@
 - **图层面板、元素隐藏与群组折叠持久化**：左侧图层面板（`Alt+L`）支持嵌套群组与手绘树形浏览、搜索筛选、单元素隐藏（`runeHidden` / `hidden`）与群组折叠为 40px 标题条（`runeGroupFolded`）并渲染跨组波浪虚线代理连线。
 - **优化布局与 22 种排列方式（`Ctrl+Shift+L`）**：内置对齐、等距分布、同尺寸、横排、竖排、网格、瀑布流、环形、向右/向下流程与**优化布局**（依托 Rust/WASM `smart_drop` 避障路由推开重叠并绕卡重路由既有连线）。
 - **无边框画笔编组、灵活连线与 Canvas Style Menu 兼容**：纯手绘笔迹 `Ctrl+G` 共享 `groupId` 逻辑编组不生成多余边框；双击连线原地编辑标签、双击图形原地居中多行输入；支持曲线 / 直线 / 折线 / 波浪线与实线 / 虚线 / 点线持久化，并兼容 `Canvas Style Menu` JSON 样式配置。
-- **高频交互与统一修饰键体系**：支持 8 方向自由缩放或仅右下角缩放（`resizeMode`）、分区二级悬浮选中工具栏、已选卡片单击目标行直接进入编辑与滚动位置保留、`Ctrl+拖空白` 高清 Retina 区域 PNG 截图与建卡菜单、`Shift+拖动` 正交锁轴、`Alt+拖动` 原地复制、`Ctrl+拖动` 靠近自动连线、`Ctrl+Shift+拖动` 断开既有连线、框选中按 `Alt` 临时反转包含/相交，以及三档鼠标滚轮与编辑态 `Enter` 键自定义。
+- **高频交互、滚轮手感调校与统一修饰键体系**：默认上下滚轮平移画布（`Ctrl/Cmd+滚轮` 平稳缩放、`Shift+滚轮` 左右滚动，支持 `wheelSpeed` 40%–250% 滚轮灵敏度微调、长卡片滚动边界锁定、短卡片透传与滚轮会话意图锁定）；支持 8 方向自由缩放或仅右下角缩放（`resizeMode`）、分区二级悬浮选中工具栏、已选卡片单击目标行直接进入编辑与滚动位置保留、`Ctrl+拖空白` 高清 Retina 区域 PNG 截图与建卡菜单、`Shift+拖动` 正交锁轴、`Alt+拖动` 原地复制、`Ctrl+拖动` 靠近自动连线、`Ctrl+Shift+拖动` 断开既有连线、框选中按 `Alt` 临时反转包含/相交，以及编辑态 `Enter` 键自定义。
 - **跨子画布双向拖拽与深度缩放**：最多支持 5 层嵌套 `.canvas` 子画布缩放浏览，支持 `Ctrl/Cmd+Alt+拖动` 跨子画布直接移出/移入卡片与笔迹（叠加 `Shift` 复制）及跨画布原子撤销。
 - **深度复用 Morz 宿主能力**：原生调用 Morz `ctx.render.math()`、`ctx.render.diagram()`、`ctx.render.pdf()`、按需内联 Markdown 编辑器与 v1.30 统一拖放（`ctx.ui.dropTarget` + `ctx.ui.startDrag`，支持把画布卡片直接拖回编辑器或文件树）；零外部网络请求，内置空闲自动保存、版本历史快照与移动端多指触控。
 
@@ -33,7 +33,7 @@
 
 | 功能 | 快捷键 / 手势 |
 | --- | --- |
-| 平移 / 缩放 / 适配 | `空格+拖动`、右键/中键拖动、滚轮/捏合、`F` 适配视口、`0` 重置 100% |
+| 平移 / 缩放 / 适配 | 上下滚轮纵移、`Shift+滚轮` 横移、`Ctrl+滚轮`/捏合缩放、`空格+拖动`/右键/中键拖动、`F` 适配视口、`0` 重置 100% |
 | 文本 / 分组 / 链接 | 双击空白或 `T` 文本、`G` 分组、`Ctrl+K` 链接、已选卡片单击正文直接编辑 |
 | 画笔 / 橡皮 / 图形 | `P` 钢笔、`B` 铅笔、`M` 荧光笔、`E` 橡皮（`Shift` 整笔擦除）、`C` 调色板、`R/O/D/A/L` 图形 |
 | 图层 / 搜索 / 排列 / 编组 | `Alt+L` 图层、`Alt+B` 反链、`Ctrl+F` 搜索、`Ctrl+Shift+L` 排列与优化布局、`Ctrl+G` / `Ctrl+Shift+G` 编组/解组 |
@@ -69,7 +69,7 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 > **Source Code & Issue Tracker**: [Quorafind/rune-canvas](https://github.com/Quorafind/rune-canvas)  
 > **Morz Community Registry**: Indexed automatically via the `morz-plugin` topic (`cumany/morz-registry`).
 
-## Key Features (v0.8.0)
+## Key Features (v0.8.1)
 
 - **5 Canvas Background Textures & Softened Grid**: Switch live between **Soft Dots (`dots`)**, **Grid Lines (`lines`)**, **5×5 Blueprint Grid (`blueprint`)**, **Crosshairs (`cross`)**, and **Ruled Paper (`ruled`)** aligned strictly to world grid coordinates, reflected identically in PNG region exports.
 - **8 Built-in Color Themes & Per-Board Persistence**: 8 dual-mode (light/dark) palettes configurable globally or per canvas (`runeTheme`) without altering JSON Canvas `1`–`6` preset colors.
@@ -79,7 +79,7 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 - **Layers Panel, Visibility & Persistent Group Folding**: Left Layers panel (`Alt+L`) with nested group/ink tree, search/filter pills, persistent hide (`runeHidden` / `hidden`), and persistent group folding (`runeGroupFolded`) with wavy dashed cross-group proxy connectors.
 - **Optimize Layout & 22 Arrangement Modes (`Ctrl+Shift+L`)**: Align, distribute, match size, grid, masonry, radial, directional flow, plus Rust/WASM `smart_drop` **Optimize Layout** to resolve overlaps and route connectors cleanly around cards.
 - **Borderless Ink Grouping, Flexible Connectors & Canvas Style Menu Compat**: Logical `groupId` ink grouping, inline double-click edge labels & centered multiline shape text, 4 edge shapes × 3 dash styles, and `Canvas Style Menu` JSON compatibility.
-- **Unified Interactions & High-DPI Region Capture**: 8-direction or corner-only resize handles (`resizeMode`), partitioned selection toolbar with flyout sub-bars, single-click line editing on selected cards with preserved scroll position, `Ctrl+Drag` Retina PNG region capture, full `Ctrl/Shift/Alt` drag modifiers, and 3-mode wheel & `Enter` customization.
+- **Unified Interactions, Calibrated Wheel Physics & High-DPI Region Capture**: Default vertical wheel panning (`Ctrl/Cmd+wheel` smooth zoom, `Shift+wheel` horizontal scroll, configurable `wheelSpeed` `40%–250%`, card scroll containment, and wheel session lock), 8-direction or corner-only resize handles (`resizeMode`), partitioned selection toolbar with flyout sub-bars, single-click line editing on selected cards with preserved scroll position, `Ctrl+Drag` Retina PNG region capture, full `Ctrl/Shift/Alt` drag modifiers, and `Enter` key customization.
 - **Nested Sub-Canvases & Host-Native Integration**: Up to 5 levels of zoomable `.canvas` sub-boards with bidirectional card/ink transfer, native `ctx.render.math()` / `diagram()` / `pdf()`, on-demand inline Markdown editor, v1.30 drag-and-drop (`dropTarget` / `startDrag`), autosave, version history, and mobile touch gestures.
 
 ## Permissions
