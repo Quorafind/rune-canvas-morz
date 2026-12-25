@@ -15,8 +15,10 @@
 
 ---
 
-## 核心功能（v0.8.1）
+## 核心功能（v0.8.2）
 
+- **右下角常驻小地图与 Zoom In 极致性能**：右下角缩放栏最左侧新增小地图（Minimap）开关按钮，默认常驻开启、单击即收起/展开，支持点击定位、拖拽漫游、滚轮缩放及选区工具栏自动避让；同步升级 Zoom In 渲染与交互性能（消除缩放模糊、高响应弹簧收敛、PDF 一步锁定目标高清档位、连线 SVG 节点池化复用与 `512` 均匀网格空间索引）。
+- **默认 2 秒空闲自动保存、多选手套光标与卡片角标让位**：默认开启停止编辑 2 秒后自动保存（2–120 秒可调，仍可切换手动或离开时保存）；未选中或多选卡片（含悬浮编辑器）统一显示拖拽手套光标（`grab` / `grabbing` / `Alt` 复制 `copy`），仅单选唯一可编辑卡片时显示文本光标；各类卡片右上角操作按钮与折叠箭头统一让位不遮挡。
 - **5 款可切换背景纹理与柔和化网格**：提供 **柔和点阵 (`dots`)、方格细线 (`lines`)、双级工程方格 (`blueprint`)、十字准星 (`cross`)、横线信纸 (`ruled`)** 5 款严格对齐网格原点的背景纹理，支持在画布右上角快捷设置与 Morz 全局设置中实时切换，并同步导出至区域 PNG 截图。
 - **8 套内置配色主题与画布专属持久化**：内置默认跟随、羊皮暖纸、柔雾莫兰迪、北欧霜雪、工程蓝图、抹茶森语、樱花绯雪、极简墨白共 8 套亮暗双态和谐主题，支持全局与单画布持久化（`runeTheme`），不改写 JSON Canvas 源文件 1–6 号预设色值。
 - **JSON Canvas 与 Excalidraw 双向互通**：原生读写 `.canvas`（JSON Canvas 1.0）、`.excalidraw` 与 `.excalidraw.md`（含 `json` 与 LZ-String `compressed-json` 围栏），无损保留元数据、文本索引与扩展属性。
@@ -26,7 +28,7 @@
 - **优化布局与 22 种排列方式（`Ctrl+Shift+L`）**：内置对齐、等距分布、同尺寸、横排、竖排、网格、瀑布流、环形、向右/向下流程与**优化布局**（依托 Rust/WASM `smart_drop` 避障路由推开重叠并绕卡重路由既有连线）。
 - **无边框画笔编组、灵活连线与 Canvas Style Menu 兼容**：纯手绘笔迹 `Ctrl+G` 共享 `groupId` 逻辑编组不生成多余边框；双击连线原地编辑标签、双击图形原地居中多行输入；支持曲线 / 直线 / 折线 / 波浪线与实线 / 虚线 / 点线持久化，并兼容 `Canvas Style Menu` JSON 样式配置。
 - **高频交互、滚轮手感调校与统一修饰键体系**：默认上下滚轮平移画布（`Ctrl/Cmd+滚轮` 平稳缩放、`Shift+滚轮` 左右滚动，支持 `wheelSpeed` 40%–250% 滚轮灵敏度微调、长卡片滚动边界锁定、短卡片透传与滚轮会话意图锁定）；支持 8 方向自由缩放或仅右下角缩放（`resizeMode`）、分区二级悬浮选中工具栏、已选卡片单击目标行直接进入编辑与滚动位置保留、`Ctrl+拖空白` 高清 Retina 区域 PNG 截图与建卡菜单、`Shift+拖动` 正交锁轴、`Alt+拖动` 原地复制、`Ctrl+拖动` 靠近自动连线、`Ctrl+Shift+拖动` 断开既有连线、框选中按 `Alt` 临时反转包含/相交，以及编辑态 `Enter` 键自定义。
-- **跨子画布双向拖拽与深度缩放**：最多支持 5 层嵌套 `.canvas` 子画布缩放浏览，支持 `Ctrl/Cmd+Alt+拖动` 跨子画布直接移出/移入卡片与笔迹（叠加 `Shift` 复制）及跨画布原子撤销。
+- **跨子画布双向拖拽、带草稿返回与深度缩放**：最多支持 5 层嵌套 `.canvas` 子画布缩放浏览（`100%×100%` 原生清晰预览、滚轮放大靠近进入阈值时防误触并显示「继续放大进入 ↗」预告），支持携带未保存草稿退回父画布及全链路级联保存，并支持 `Ctrl/Cmd+Alt+拖动` 跨子画布直接移出/移入卡片与笔迹（叠加 `Shift` 复制）及跨画布原子撤销。
 - **深度复用 Morz 宿主能力**：原生调用 Morz `ctx.render.math()`、`ctx.render.diagram()`、`ctx.render.pdf()`、按需内联 Markdown 编辑器与 v1.30 统一拖放（`ctx.ui.dropTarget` + `ctx.ui.startDrag`，支持把画布卡片直接拖回编辑器或文件树）；零外部网络请求，内置空闲自动保存、版本历史快照与移动端多指触控。
 
 ## 常用快捷键
@@ -69,8 +71,10 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 > **Source Code & Issue Tracker**: [Quorafind/rune-canvas](https://github.com/Quorafind/rune-canvas)  
 > **Morz Community Registry**: Indexed automatically via the `morz-plugin` topic (`cumany/morz-registry`).
 
-## Key Features (v0.8.1)
+## Key Features (v0.8.2)
 
+- **Persistent Minimap & Zoom-In Performance Engine**: Always-on Minimap opens by default via the leftmost button in the bottom-right zoom dock (click to collapse/expand, click to jump, drag to pan, wheel to zoom, with selection-bar avoidance), paired with sharp zoom-in rendering (zero `.rc-navigating` blur, snappy spring convergence, single-step target-tier PDF crispness, pooled SVG edges, and a `512` uniform spatial grid index).
+- **2 s Default Idle Autosave, Multi-Select Grab Cursors & Yielding Card Corners**: Idle autosave is enabled by default (`2 s`, configurable `2–120 s`); hovering unselected or multi-selected cards (including floating editors) shows a grab hand (`grab` / `grabbing` / `copy` on `Alt+Drag`), reserving text I-beam exclusively for a single selected editable card; top-right card buttons cleanly yield to collapse chevrons.
 - **5 Canvas Background Textures & Softened Grid**: Switch live between **Soft Dots (`dots`)**, **Grid Lines (`lines`)**, **5×5 Blueprint Grid (`blueprint`)**, **Crosshairs (`cross`)**, and **Ruled Paper (`ruled`)** aligned strictly to world grid coordinates, reflected identically in PNG region exports.
 - **8 Built-in Color Themes & Per-Board Persistence**: 8 dual-mode (light/dark) palettes configurable globally or per canvas (`runeTheme`) without altering JSON Canvas `1`–`6` preset colors.
 - **JSON Canvas & Excalidraw Interchange**: Native `.canvas`, `.excalidraw`, and `.excalidraw.md` (`json` & LZ-String `compressed-json`) editing with round-trip preservation.
@@ -80,7 +84,7 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 - **Optimize Layout & 22 Arrangement Modes (`Ctrl+Shift+L`)**: Align, distribute, match size, grid, masonry, radial, directional flow, plus Rust/WASM `smart_drop` **Optimize Layout** to resolve overlaps and route connectors cleanly around cards.
 - **Borderless Ink Grouping, Flexible Connectors & Canvas Style Menu Compat**: Logical `groupId` ink grouping, inline double-click edge labels & centered multiline shape text, 4 edge shapes × 3 dash styles, and `Canvas Style Menu` JSON compatibility.
 - **Unified Interactions, Calibrated Wheel Physics & High-DPI Region Capture**: Default vertical wheel panning (`Ctrl/Cmd+wheel` smooth zoom, `Shift+wheel` horizontal scroll, configurable `wheelSpeed` `40%–250%`, card scroll containment, and wheel session lock), 8-direction or corner-only resize handles (`resizeMode`), partitioned selection toolbar with flyout sub-bars, single-click line editing on selected cards with preserved scroll position, `Ctrl+Drag` Retina PNG region capture, full `Ctrl/Shift/Alt` drag modifiers, and `Enter` key customization.
-- **Nested Sub-Canvases & Host-Native Integration**: Up to 5 levels of zoomable `.canvas` sub-boards with bidirectional card/ink transfer, native `ctx.render.math()` / `diagram()` / `pdf()`, on-demand inline Markdown editor, v1.30 drag-and-drop (`dropTarget` / `startDrag`), autosave, version history, and mobile touch gestures.
+- **Nested Sub-Canvases & Host-Native Integration**: Up to 5 levels of zoomable `.canvas` sub-boards with `100%×100%` crisp previews, progressive zoom-in preview hint (`Keep zooming to enter ↗`), draft-preserving return with cascaded save, bidirectional card/ink transfer, native `ctx.render.math()` / `diagram()` / `pdf()`, on-demand inline Markdown editor, v1.30 drag-and-drop (`dropTarget` / `startDrag`), 2 s default autosave, version history, and mobile touch gestures.
 
 ## Permissions
 
