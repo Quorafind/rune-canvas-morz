@@ -1,25 +1,82 @@
-# Rune Canvas for Morz
+# Rune Canvas for Morz（无限画布与脑图插件）
 
-Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](https://github.com/Quorafind/rune-canvas)** — a high-performance infinite canvas & mind-map plugin powered by Rust/WASM.
+**简体中文** | [English](#rune-canvas-for-morz-english) · [完整项目中文手册 (README.zh-CN.md)](README.zh-CN.md)
+
+**[Rune Canvas](https://github.com/Quorafind/rune-canvas)** 官方 **Morz Native SDK v1.30** 发行仓库 —— 由 **Rust 2024 + WASM** 驱动的高性能无限画布与脑图插件（支持 Morz >= 0.3.21）。
+
+> **主源码仓库与问题反馈**：[Quorafind/rune-canvas](https://github.com/Quorafind/rune-canvas)  
+> **Morz 社区插件市场**：已通过 `morz-plugin` topic 自动接入社区索引（`cumany/morz-registry`）。
+
+---
+
+## 核心功能（v0.8.0）
+
+- **5 款可切换背景纹理与柔和化网格**：提供 **柔和点阵 (`dots`)、方格细线 (`lines`)、双级工程方格 (`blueprint`)、十字准星 (`cross`)、横线信纸 (`ruled`)** 5 款严格对齐网格原点的背景纹理，支持在画布右上角快捷设置与 Morz 全局设置中实时切换，并同步导出至区域 PNG 截图。
+- **8 套内置配色主题与画布专属持久化**：内置默认跟随、羊皮暖纸、柔雾莫兰迪、北欧霜雪、工程蓝图、抹茶森语、樱花绯雪、极简墨白共 8 套亮暗双态和谐主题，支持全局与单画布持久化（`runeTheme`），不改写 JSON Canvas 源文件 1–6 号预设色值。
+- **JSON Canvas 与 Excalidraw 双向互通**：原生读写 `.canvas`（JSON Canvas 1.0）、`.excalidraw` 与 `.excalidraw.md`（含 `json` 与 LZ-String `compressed-json` 围栏），无损保留元数据、文本索引与扩展属性。
+- **全功能 5 向脑图模式（`Alt+M`）**：支持向右 / 向左 / 双向 / 向下 / 向上 5 种紧凑布局、子树折叠徽标（`−` / `+N`）、主分支颜色自动继承、按 Markdown 多级标题一键拆分脑图、导出 Markdown 大纲及全键盘导航。
+- **Morz 原生 AI 助手（`ctx.ai`）集成**：选中卡片或脑图节点即可在悬浮工具栏或右键菜单调用 Morz 内置 AI 进行脑图扩写、多卡总结、翻译与 Mermaid 图表生成，配备顶部实时进度横幅与一键取消。
+- **图层面板、元素隐藏与群组折叠持久化**：左侧图层面板（`Alt+L`）支持嵌套群组与手绘树形浏览、搜索筛选、单元素隐藏（`runeHidden` / `hidden`）与群组折叠为 40px 标题条（`runeGroupFolded`）并渲染跨组波浪虚线代理连线。
+- **优化布局与 22 种排列方式（`Ctrl+Shift+L`）**：内置对齐、等距分布、同尺寸、横排、竖排、网格、瀑布流、环形、向右/向下流程与**优化布局**（依托 Rust/WASM `smart_drop` 避障路由推开重叠并绕卡重路由既有连线）。
+- **无边框画笔编组、灵活连线与 Canvas Style Menu 兼容**：纯手绘笔迹 `Ctrl+G` 共享 `groupId` 逻辑编组不生成多余边框；双击连线原地编辑标签、双击图形原地居中多行输入；支持曲线 / 直线 / 折线 / 波浪线与实线 / 虚线 / 点线持久化，并兼容 `Canvas Style Menu` JSON 样式配置。
+- **高频交互与统一修饰键体系**：支持 8 方向自由缩放或仅右下角缩放（`resizeMode`）、分区二级悬浮选中工具栏、已选卡片单击目标行直接进入编辑与滚动位置保留、`Ctrl+拖空白` 高清 Retina 区域 PNG 截图与建卡菜单、`Shift+拖动` 正交锁轴、`Alt+拖动` 原地复制、`Ctrl+拖动` 靠近自动连线、`Ctrl+Shift+拖动` 断开既有连线、框选中按 `Alt` 临时反转包含/相交，以及三档鼠标滚轮与编辑态 `Enter` 键自定义。
+- **跨子画布双向拖拽与深度缩放**：最多支持 5 层嵌套 `.canvas` 子画布缩放浏览，支持 `Ctrl/Cmd+Alt+拖动` 跨子画布直接移出/移入卡片与笔迹（叠加 `Shift` 复制）及跨画布原子撤销。
+- **深度复用 Morz 宿主能力**：原生调用 Morz `ctx.render.math()`、`ctx.render.diagram()`、`ctx.render.pdf()`、按需内联 Markdown 编辑器与 v1.30 统一拖放（`ctx.ui.dropTarget` + `ctx.ui.startDrag`，支持把画布卡片直接拖回编辑器或文件树）；零外部网络请求，内置空闲自动保存、版本历史快照与移动端多指触控。
+
+## 常用快捷键
+
+| 功能 | 快捷键 / 手势 |
+| --- | --- |
+| 平移 / 缩放 / 适配 | `空格+拖动`、右键/中键拖动、滚轮/捏合、`F` 适配视口、`0` 重置 100% |
+| 文本 / 分组 / 链接 | 双击空白或 `T` 文本、`G` 分组、`Ctrl+K` 链接、已选卡片单击正文直接编辑 |
+| 画笔 / 橡皮 / 图形 | `P` 钢笔、`B` 铅笔、`M` 荧光笔、`E` 橡皮（`Shift` 整笔擦除）、`C` 调色板、`R/O/D/A/L` 图形 |
+| 图层 / 搜索 / 排列 / 编组 | `Alt+L` 图层、`Alt+B` 反链、`Ctrl+F` 搜索、`Ctrl+Shift+L` 排列与优化布局、`Ctrl+G` / `Ctrl+Shift+G` 编组/解组 |
+| 拖拽与框选修饰键 | `Shift+拖` 正交/等比、`Alt+拖` 复制、`Ctrl+拖` 自动连线、`Ctrl+Shift+拖` 断线、`Ctrl+Alt+拖` 跨子画布/禁吸附、`Ctrl+拖空白` 截图与建卡 |
+| 脑图模式 | `Alt+M` 切换脑图、`Tab` 子节点、`Enter` 兄弟节点、`Alt+方向键` 导航、`Ctrl+/` 折叠子树 |
+| 保存 / 撤销 / 帮助 | `Ctrl+S` 保存、`Ctrl+Shift+S` 另存为、`Ctrl+Z` / `Ctrl+Shift+Z` 撤销/重做、`?` 快捷键总览 |
+
+*（macOS 请将 `Ctrl` 替换为 `Cmd`。）*
+
+## 权限说明
+
+| 权限 | 用途 |
+| --- | --- |
+| `vault:read` | 读取 `.canvas`、`.excalidraw`、`.excalidraw.md`、关联笔记与附件 |
+| `vault:write` | 保存画布文件、关联笔记改动与导入的媒体附件 |
+| `workspace` | 注册命令、侧栏入口、文件树菜单与视图焦点跟踪 |
+| `editor:direct` | 编辑卡片时按需挂载 Morz 原生 CodeMirror Markdown 编辑器 |
+| `views` | 注册 Rune Canvas 自定义文档视图与 `![[...]]` 笔记内嵌预览 |
+| `settings` | 持久化插件全局默认设置与单画布快捷设置 |
+| `ai` | 调用 Morz 原生 AI 能力进行脑图扩写、总结、翻译与 Mermaid 制图 |
+
+## 安装方式
+
+1. **Morz 社区插件市场（推荐）**：在 Morz「设置 → 社区插件」中搜索 **Rune Canvas** 直接安装更新。
+2. **手动安装**：从 [Releases](https://github.com/Quorafind/rune-canvas-morz/releases) 下载 `manifest.json`、`main.js`、`styles.css`、`icon.svg` 放入同一文件夹，在 Morz「设置 → 第三方插件 → 从本地文件夹安装」选择该目录启用。
+
+---
+
+# Rune Canvas for Morz (English)
+
+Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](https://github.com/Quorafind/rune-canvas)** — a high-performance infinite canvas & mind-map plugin powered by Rust 2024 & WebAssembly (Morz >= 0.3.21).
 
 > **Source Code & Issue Tracker**: [Quorafind/rune-canvas](https://github.com/Quorafind/rune-canvas)  
 > **Morz Community Registry**: Indexed automatically via the `morz-plugin` topic (`cumany/morz-registry`).
 
-## Features / 核心功能
+## Key Features (v0.8.0)
 
-- **8 Built-in Color Themes & Per-Board Persistence**: Choose from 8 dual-mode (light/dark) palettes globally or per canvas (`runeTheme`) without altering JSON Canvas `1`–`6` color values.
-- **Layers Panel, Visibility & Persistent Group Folding**: Left-side Layers panel (`Alt+L`) with nested group & ink tree, search/filter pills, persistent hide (`runeHidden` / `hidden`), and persistent group folding (`runeGroupFolded`) with wavy dashed cross-group proxy connectors.
-- **Borderless Ink Grouping & Flexible Connectors**: Logical freehand stroke grouping (`groupId`), double-click inline edge label editing, 4 connector shapes (`curve` / `straight` / `elbow` / `wavy`) and 3 dash styles (`solid` / `dashed` / `dotted`) persisted in `runeStyle`.
-- **Precision Interactions & Customizable Enter Key**: Center-axis snapping guides, hover connection ports, `Ctrl/Cmd` multi-select/toggle, `Shift+Drag` edge detaching, `Ctrl+Drag` proximity auto-linking, and 3-mode `Enter` key customization in the inline Markdown editor.
+- **5 Canvas Background Textures & Softened Grid**: Switch live between **Soft Dots (`dots`)**, **Grid Lines (`lines`)**, **5×5 Blueprint Grid (`blueprint`)**, **Crosshairs (`cross`)**, and **Ruled Paper (`ruled`)** aligned strictly to world grid coordinates, reflected identically in PNG region exports.
+- **8 Built-in Color Themes & Per-Board Persistence**: 8 dual-mode (light/dark) palettes configurable globally or per canvas (`runeTheme`) without altering JSON Canvas `1`–`6` preset colors.
 - **JSON Canvas & Excalidraw Interchange**: Native `.canvas`, `.excalidraw`, and `.excalidraw.md` (`json` & LZ-String `compressed-json`) editing with round-trip preservation.
-- **Full MindMap Mode**: 5 layout directions (`LR` / `RL` / `BI` / `TB` / `BT`), subtree collapse badges (`−` / `+N`), automatic branch colors, multi-level Markdown heading splitting, outline export, and full keyboard navigation.
-- **Canvas Power Kit (Rust/WASM)**: Full-board fuzzy search (`Ctrl+F`), single-card folding, adaptive resize-to-fit & collision push-apart, 8-side wikilink auto-linking & quick connect (`Ctrl+Shift+K`), and connected-edge focus highlight.
-- **Nested Sub-Canvases**: Zoom up to 5 levels deep into `.canvas` sub-boards, and drag cards or ink strokes bidirectionally out of or into sub-canvas previews (`Alt+Drag` to move, `Alt+Shift+Drag` to copy, with proportional scaling and cross-canvas `Ctrl+Z` undo/redo; long-press on touch).
-- **Wire-Drop Creation**: Drag a wire from any card port onto blank canvas to pop up a creation/import menu and auto-connect the new card with single-step undo.
-- **Rich Host-Native Integration**: Uses Morz's built-in `ctx.render.math()`, `ctx.render.diagram()`, `ctx.render.pdf()`, on-demand inline Markdown editor, and unified v1.30 drag-and-drop (`ctx.ui.dropTarget` + `ctx.ui.startDrag` to drag cards straight into the editor, file tree, or another canvas) — zero external network requests.
-- **Autosave, Version History & Mobile Touch**: Idle autosave, per-canvas version history snapshots, and multi-touch gestures (pinch zoom with pan handoff, two-finger tap undo, three-finger tap redo, two-stage long-press).
+- **Full 5-Direction MindMap Mode (`Alt+M`)**: `LR` / `RL` / `BI` / `TB` / `BT` layouts, subtree collapse badges (`−` / `+N`), automatic branch color inheritance, Markdown heading splitting, outline export, and full keyboard navigation.
+- **Morz Native `ctx.ai` Assistant**: Expand mind-map branches, summarize selected cards, translate text, and generate Mermaid diagrams directly via Morz's native AI API with streaming progress and cancellation.
+- **Layers Panel, Visibility & Persistent Group Folding**: Left Layers panel (`Alt+L`) with nested group/ink tree, search/filter pills, persistent hide (`runeHidden` / `hidden`), and persistent group folding (`runeGroupFolded`) with wavy dashed cross-group proxy connectors.
+- **Optimize Layout & 22 Arrangement Modes (`Ctrl+Shift+L`)**: Align, distribute, match size, grid, masonry, radial, directional flow, plus Rust/WASM `smart_drop` **Optimize Layout** to resolve overlaps and route connectors cleanly around cards.
+- **Borderless Ink Grouping, Flexible Connectors & Canvas Style Menu Compat**: Logical `groupId` ink grouping, inline double-click edge labels & centered multiline shape text, 4 edge shapes × 3 dash styles, and `Canvas Style Menu` JSON compatibility.
+- **Unified Interactions & High-DPI Region Capture**: 8-direction or corner-only resize handles (`resizeMode`), partitioned selection toolbar with flyout sub-bars, single-click line editing on selected cards with preserved scroll position, `Ctrl+Drag` Retina PNG region capture, full `Ctrl/Shift/Alt` drag modifiers, and 3-mode wheel & `Enter` customization.
+- **Nested Sub-Canvases & Host-Native Integration**: Up to 5 levels of zoomable `.canvas` sub-boards with bidirectional card/ink transfer, native `ctx.render.math()` / `diagram()` / `pdf()`, on-demand inline Markdown editor, v1.30 drag-and-drop (`dropTarget` / `startDrag`), autosave, version history, and mobile touch gestures.
 
-## Permissions / 权限说明
+## Permissions
 
 | Permission | Purpose |
 | --- | --- |
@@ -29,10 +86,11 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 | `editor:direct` | Mount Morz's native CodeMirror Markdown editor on demand when editing a card |
 | `views` | Register the Rune Canvas custom document view and `![[...]]` note embed previews |
 | `settings` | Persist plugin defaults and per-board quick settings |
+| `ai` | Invoke Morz's built-in AI for mind-map expansion, summarization, translation, and diagram generation |
 
-## Installation / 安装方式
+## Installation
 
-1. **Morz Community Marketplace**: Search **Rune Canvas** in Morz Settings → Community Plugins and click Install.
+1. **Morz Community Marketplace (Recommended)**: Search **Rune Canvas** in **Settings → Community Plugins** and install or update directly.
 2. **Manual**: Download `manifest.json`, `main.js`, `styles.css`, and `icon.svg` from [Releases](https://github.com/Quorafind/rune-canvas-morz/releases) into a folder, then install via **Settings → Third-party plugins → Install from local folder**.
 
 ## License
