@@ -1,6 +1,12 @@
-# Rune Canvas for Morz（无限画布与脑图插件）
+<p align="center">
+  <img src="icon.svg" alt="Rune Canvas Logo" width="96" />
+</p>
 
-**简体中文** | [English](#rune-canvas-for-morz-english) · [完整项目中文手册 (README.zh-CN.md)](README.zh-CN.md)
+<h1 align="center">Rune Canvas for Morz（无限画布与脑图插件）</h1>
+
+<p align="center">
+  <strong>简体中文</strong> | <a href="#rune-canvas-for-morz-english">English</a> · <a href="README.zh-CN.md">完整项目中文手册 (README.zh-CN.md)</a>
+</p>
 
 **[Rune Canvas](https://github.com/Quorafind/rune-canvas)** 官方 **Morz Native SDK v1.30** 发行仓库 —— 由 **Rust 2024 + WASM** 驱动的高性能无限画布与脑图插件（支持 Morz >= 0.3.21）。
 
