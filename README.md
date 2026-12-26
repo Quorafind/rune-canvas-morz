@@ -15,8 +15,9 @@
 
 ---
 
-## 核心功能（v0.8.2）
+## 核心功能（v0.8.3）
 
+- **20,000 张卡片规模 60 FPS 引擎与轻量 GPU Canvas 2D 表面（`canvas2d-gpu`）**：内置零体积膨胀的 `< 4 KB` 硬件加速 Canvas 2D 表面渲染器（插件包体保持 ~1.49 MiB），在 Morz 中激活全套远景 0-DOM 微缩合批 LOD、万级超远景微边简化与 `1024` 网格连线空间索引，2 万张卡片冷打开与全景漫游流畅满帧；左侧图层面板（`Alt+L`）升级为 `32 px` 固定行高虚拟滚动与树缓存（2 万节点 ~70 ms 秒开、DOM 减少 99.9%），并修复分帧续挂误触发全量重绘与视口增量挂载 O(视口) 空间裁剪。
 - **右下角常驻小地图与 Zoom In 极致性能**：右下角缩放栏最左侧新增小地图（Minimap）开关按钮，默认常驻开启、单击即收起/展开，支持点击定位、拖拽漫游、滚轮缩放及选区工具栏自动避让；同步升级 Zoom In 渲染与交互性能（消除缩放模糊、高响应弹簧收敛、PDF 一步锁定目标高清档位、连线 SVG 节点池化复用与 `512` 均匀网格空间索引）。
 - **默认 2 秒空闲自动保存、多选手套光标与卡片角标让位**：默认开启停止编辑 2 秒后自动保存（2–120 秒可调，仍可切换手动或离开时保存）；未选中或多选卡片（含悬浮编辑器）统一显示拖拽手套光标（`grab` / `grabbing` / `Alt` 复制 `copy`），仅单选唯一可编辑卡片时显示文本光标；各类卡片右上角操作按钮与折叠箭头统一让位不遮挡。
 - **5 款可切换背景纹理与柔和化网格**：提供 **柔和点阵 (`dots`)、方格细线 (`lines`)、双级工程方格 (`blueprint`)、十字准星 (`cross`)、横线信纸 (`ruled`)** 5 款严格对齐网格原点的背景纹理，支持在画布右上角快捷设置与 Morz 全局设置中实时切换，并同步导出至区域 PNG 截图。
@@ -71,8 +72,9 @@ Official **Morz Native SDK v1.30** distribution repository for **[Rune Canvas](h
 > **Source Code & Issue Tracker**: [Quorafind/rune-canvas](https://github.com/Quorafind/rune-canvas)  
 > **Morz Community Registry**: Indexed automatically via the `morz-plugin` topic (`cumany/morz-registry`).
 
-## Key Features (v0.8.2)
+## Key Features (v0.8.3)
 
+- **20,000-Card 60 FPS Performance Engine & Lightweight GPU Canvas 2D Surface (`canvas2d-gpu`)**: Introduces a `< 4 KB` hardware-accelerated Canvas 2D surface renderer (keeping `main.js` at `1.49 MiB`) that unlocks full far-zoom 0-DOM miniature card batching, sub-pixel micro-edge simplification, and a `1024`-grid edge spatial index with far-zoom SVG edge LOD; upgrades the left Layers panel (`Alt+L`) to fixed-row virtual scrolling with tree caching (opening 20k-node boards in ~70 ms with 99.9% fewer DOM nodes), fixes incremental mount frames from triggering full repaints, and switches viewport sync to O(viewport) spatial queries.
 - **Persistent Minimap & Zoom-In Performance Engine**: Always-on Minimap opens by default via the leftmost button in the bottom-right zoom dock (click to collapse/expand, click to jump, drag to pan, wheel to zoom, with selection-bar avoidance), paired with sharp zoom-in rendering (zero `.rc-navigating` blur, snappy spring convergence, single-step target-tier PDF crispness, pooled SVG edges, and a `512` uniform spatial grid index).
 - **2 s Default Idle Autosave, Multi-Select Grab Cursors & Yielding Card Corners**: Idle autosave is enabled by default (`2 s`, configurable `2–120 s`); hovering unselected or multi-selected cards (including floating editors) shows a grab hand (`grab` / `grabbing` / `copy` on `Alt+Drag`), reserving text I-beam exclusively for a single selected editable card; top-right card buttons cleanly yield to collapse chevrons.
 - **5 Canvas Background Textures & Softened Grid**: Switch live between **Soft Dots (`dots`)**, **Grid Lines (`lines`)**, **5×5 Blueprint Grid (`blueprint`)**, **Crosshairs (`cross`)**, and **Ruled Paper (`ruled`)** aligned strictly to world grid coordinates, reflected identically in PNG region exports.
